@@ -1,0 +1,14 @@
+{
+  "name": "iExpense",
+  "short_name": "iExpense",
+  "description": "A clean expense tracker — add income & expenses and see your balance",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f9f9fb",
+  "theme_color": "#6d28d9",
+  "icons": [
+    { "src": "icons/icon-256.png", "sizes": "256x256", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

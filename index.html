@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iExpense | Ashkan</title>
+  <link href="style.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#6d28d9">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#6d28d9">
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./service-worker.js')
+        .then(reg => console.log('ServiceWorker registered:', reg.scope))
+        .catch(err => console.warn('ServiceWorker registration failed:', err));
+    });
+  }
+</script>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between text-gray-800">
+
+<!-- Header -->
+<header class="w-full text-center py-4 shadow-sm bg-white fixed top-0 z-10">
+  <h1 id="pageTitle" class="text-xl font-semibold text-purple-700">Overview</h1>
+</header>
+
+<main class="flex-grow pt-16 pb-20 w-full max-w-md px-4">
+
+  <!-- Overview Page -->
+  <section id="overviewPage" class="page active">
+    <section id="overviewPage" class="page active">
+  <div class="space-y-3 mt-6">
+    <!-- Income Card -->
+    <div class="bg-purple-100 rounded-2xl px-4 py-3 shadow-md text-center">
+      <p class="text-gray-500 text-sm">Income</p>
+      <p id="totalIncome" class="text-purple-700 font-bold text-lg"><i class="fas fa-dollar-sign"></i> 0</p>
+    </div>
+    
+    <!-- Expense Card -->
+    <div class="bg-purple-100 rounded-2xl px-4 py-3 shadow-md text-center">
+      <p class="text-gray-500 text-sm">Expenses</p>
+      <p id="totalExpense" class="text-purple-700 font-bold text-lg"><i class="fas fa-dollar-sign"></i> 0</p>
+    </div>
+    
+    <!-- Balance Card -->
+    <div class="bg-green-100 rounded-2xl px-4 py-3 shadow-md text-center">
+      <p class="text-gray-500 text-sm">Balance</p>
+      <p id="balance" class="text-green-700 font-bold text-lg"><i class="fas fa-dollar-sign"></i> 0</p>
+    </div>
+  </div>
+  
+  <!-- Recent Transactions -->
+</section>
+    <div class="bg-white rounded-3xl shadow-md p-4 mt-2">
+      <h2 class="font-semibold text-purple-700 mb-2">Recent Transactions</h2>
+      <ul id="overviewList" class="space-y-2"></ul>
+    </div>
+  </section>
+
+  <!-- Add Page -->
+  <section id="addPage" class="page">
+    <div class="bg-white rounded-3xl shadow-md p-4 mt-2">
+      <h2 class="font-semibold text-purple-700 mb-4">Add Transaction</h2>
+      <input id="descInput" type="text" placeholder="Description" class="w-full border border-gray-300 rounded-2xl px-3 py-2 mb-3 focus:outline-none focus:ring-2 focus:ring-purple-400"/>
+      <input id="amountInput" type="number" placeholder="Amount $" class="w-full border border-gray-300 rounded-2xl px-3 py-2 mb-3 focus:outline-none focus:ring-2 focus:ring-purple-400"/>
+      <select id="typeSelect" class="w-full border border-gray-300 rounded-2xl px-3 py-2 mb-3 focus:outline-none focus:ring-2 focus:ring-purple-400">
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+      <button id="addTxBtn" class="bg-purple-600 hover:bg-purple-700 text-white px-5 py-2 rounded-2xl w-full transition-all duration-200 flex items-center justify-center gap-2">
+        <i class="fas fa-plus-circle"></i> Add
+      </button>
+    </div>
+  </section>
+
+  <!-- History Page -->
+  <section id="historyPage" class="page">
+    <div class="bg-white rounded-3xl shadow-md p-4 mt-2">
+      <h2 class="font-semibold text-purple-700 mb-2">All Transactions</h2>
+      <ul id="historyList" class="space-y-2"></ul>
+    </div>
+  </section>
+
+  <!-- Settings Page -->
+  <section id="settingsPage" class="page">
+    <div class="bg-white rounded-3xl shadow-md p-5 mt-2 text-center">
+      <h2 class="text-lg font-semibold mb-3 text-purple-700">Settings</h2>
+      <p class="text-gray-600">Dark Mode and extra features coming soon 🌙</p>
+    </div>
+  </section>
+
+</main>
+
+
+
+<!-- Bottom Tab Bar -->
+<nav class="fixed bottom-0 w-full max-w-md bg-white shadow-t border-t flex justify-around py-2 rounded-t-3xl">
+  <button id="tabOverview" class="tab-active flex flex-col items-center text-sm font-medium">
+    <i class="fas fa-chart-pie text-lg mb-1"></i>
+    Overview
+  </button>
+  <button id="tabAdd" class="tab-inactive flex flex-col items-center text-sm font-medium">
+    <i class="fas fa-plus-circle text-lg mb-1"></i>
+    Add
+  </button>
+  <button id="tabHistory" class="tab-inactive flex flex-col items-center text-sm font-medium">
+    <i class="fas fa-list-ul text-lg mb-1"></i>
+    History
+  </button>
+  <button id="tabSettings" class="tab-inactive flex flex-col items-center text-sm font-medium">
+    <i class="fas fa-cog text-lg mb-1"></i>
+    Settings
+  </button>
+</nav>
+
+
+
+<script src="script.js"></script>
+
+<script>
+  // register service worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./service-worker.js')
+        .then(reg => {
+          console.log('ServiceWorker registered:', reg.scope);
+        })
+        .catch(err => {
+          console.warn('ServiceWorker registration failed:', err);
+        });
+    });
+  }
+  
+  // simple install prompt handling (optional)
+  let deferredPrompt;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    // you can show a custom install button when you want:
+    // document.getElementById('installBtn').style.display = 'block';
+  });
+  
+  // example function to trigger install prompt (you can call it from a button)
+  async function showInstallPrompt() {
+    if (!deferredPrompt) return false;
+    deferredPrompt.prompt();
+    const choice = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    return choice.outcome === 'accepted';
+  }
+  
+  // expose for console/testing
+  window.showInstallPrompt = showInstallPrompt;
+</script>
+
+</body>
+</html>
